@@ -3,11 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Оформите ОСАГО онлайн за 2 минуты. Сравнение цен страховых компаний, расчёт бесплатно, без звонков и визита в офис.">
+<meta name="description" content="ОСАГО онлайн — расчёт по ценам страховых компаний, полис на почту за 10 минут. Без визитов и очередей.">
 <title>ОСАГО онлайн — рассчитать и оформить за 2 минуты</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { font-family: Arial, Helvetica, sans-serif; color: #222; line-height: 1.5; }
+
   header {
     position: sticky; top: 0; background: #fff;
     box-shadow: 0 2px 8px rgba(0,0,0,.08); padding: 12px 5%;
@@ -19,35 +20,40 @@
     margin-left: 18px; text-decoration: none; color: #333; font-weight: 600; font-size: .95rem;
   }
   nav a:hover { color: #1a5fb4; }
+
   .hero {
     background: linear-gradient(120deg, #1a5fb4, #2f7bd8);
-    color: #fff; text-align: center; padding: 80px 5% 60px;
+    color: #fff; text-align: center; padding: 60px 5% 40px; /* чуть компактнее */
   }
-  .hero h1 { font-size: 2.3rem; margin-bottom: 14px; max-width: 800px; margin-left: auto; margin-right: auto; }
-  .hero p { font-size: 1.15rem; max-width: 640px; margin: 0 auto 28px; }
+  .hero h1 { font-size: 2.1rem; margin-bottom: 12px; max-width: 800px; margin-left: auto; margin-right: auto; }
+  .hero p { font-size: 1.1rem; max-width: 640px; margin: 0 auto 20px; }
   .btn {
     display: inline-block; background: #ffb545; color: #222; font-weight: bold;
-    padding: 16px 40px; border-radius: 10px; text-decoration: none; font-size: 1.15rem;
+    padding: 16px 40px; border-radius: 10px; text-decoration: none; font-size: 1.1rem;
     box-shadow: 0 4px 14px rgba(0,0,0,.2);
   }
   .btn:hover { background: #ffcb7a; }
-  .hero-note { margin-top: 12px; font-size: .92rem; opacity: .85; }
+  .hero-note { margin-top: 12px; font-size: .9rem; opacity: .85; }
   .companies {
-    margin-top: 28px; font-size: .95rem; letter-spacing: .5px; opacity: .9;
+    margin-top: 20px; font-size: .92rem; letter-spacing: .5px; opacity: .9;
   }
-  section { padding: 56px 8%; max-width: 1100px; margin: 0 auto; }
-  section h2 { font-size: 1.6rem; margin-bottom: 14px; color: #1a5fb4; }
-  .steps { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 20px; }
-  .step { flex: 1 1 220px; background: #f4f7fb; border-radius: 12px; padding: 20px; }
+
+  section { padding: 40px 8%; max-width: 1100px; margin: 0 auto; } /* уменьшили отступы сверху/снизу */
+  section h2 { font-size: 1.6rem; margin-bottom: 16px; color: #1a5fb4; }
+
+  .steps { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 20px; } /* чуть плотнее */
+  .step { flex: 1 1 220px; background: #f4f7fb; border-radius: 12px; padding: 18px; }
   .step-num {
-    display: inline-block; width: 34px; height: 34px; border-radius: 50%;
+    display: inline-block; width: 32px; height: 32px; border-radius: 50%;
     background: #1a5fb4; color: #fff; font-weight: bold; text-align: center;
-    line-height: 34px; margin-bottom: 10px;
+    line-height: 32px; margin-bottom: 10px;
   }
   .step h3 { font-size: 1.05rem; margin-bottom: 6px; }
+  .step p { font-size: .95rem; color: #444; }
+
   .btn-osago {
     display: inline-block;
-    margin-top: 16px;
+    margin-top: 14px;
     padding: 14px 32px;
     background: #ffb545;
     color: #222;
@@ -57,13 +63,16 @@
     font-size: 1.05rem;
   }
   .btn-osago:hover { background: #ffcb7a; }
+
   .note { margin-top: 10px; font-size: .9rem; color: #555; }
   .trust-list { margin-top: 14px; font-size: 1rem; }
-  .faq-item { margin-bottom: 18px; }
+
+  .faq-item { margin-bottom: 16px; } /* плотнее между вопросами */
   .faq-item h3 { font-size: 1.05rem; margin-bottom: 4px; color: #222; }
   .faq-item p { font-size: .98rem; color: #444; }
+
   footer {
-    background: #1e2a38; color: #cfd8e3; text-align: center; padding: 28px 5%; margin-top: 40px;
+    background: #1e2a38; color: #cfd8e3; text-align: center; padding: 24px 5%; margin-top: 30px;
   }
   footer a { color: #fff; text-decoration: none; }
 </style>
@@ -74,8 +83,8 @@
   <div class="logo">Страховой помощник</div>
   <nav>
     <a href="#osago">ОСАГО</a>
+    <a href="#kak">Как это работает</a>
     <a href="#faq">Вопросы</a>
-    <a href="#zayavka">Оформить полис</a>
   </nav>
 </header>
 
@@ -84,7 +93,7 @@
   <p>Сравните цены, выберите выгодную и получите электронный полис на почту. Без звонков и визита в офис.</p>
   <a href="https://clck.ru/3XbKbV" target="_blank" rel="noopener" class="btn">Рассчитать стоимость ОСАГО →</a>
   <p class="hero-note">Расчёт бесплатный · Полис действует уже с завтрашнего дня</p>
-  <p class="companies">Росгосстрах · Ингосстрах · АльфаСтрахование · РЕСО · Согласие · Согаз</p>
+  <p class="companies">Росгосстрах · Ингосстрах · АльфаСтрахование · РЕСО · Согласие · СОГАЗ</p>
 </div>
 
 <section id="osago">
