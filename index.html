@@ -1,60 +1,217 @@
-<section style="
-  position: relative;
-  min-height: 80vh;
-  background-color: #0F3460;
-  color: #fff;
-  overflow: hidden;
-">
-  <!-- Фон-картинка -->
-  <div style="
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 60%;
-    overflow: hidden;
-    z-index: 1;
-  ">
-    <img src="URL_ТВОЕЙ_КАРТИНКИ" alt="Автомобиль — фон" style="
-      width: 100%;
-      height: auto;
-      display: block;
-      object-fit: cover;
-      transform: translateY(15%);
-    ">
-  </div>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Страхование онлайн — ОСАГО, КАСКО и другие полисы</title>
+<style>
+  :root {
+    --blue: #0a4d8c;
+    --blue-dark: #062f56;
+    --black: #111111;
+    --white: #ffffff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--black);
+    background: var(--white);
+  }
 
-  <!-- Затемнение поверх авто, чтобы текст читался -->
-  <div style="
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(to bottom, rgba(15,52,96,0.1), rgba(15,52,96,0.9));
-    z-index: 2;
-  "></div>
+  /* ---------- Шапка ---------- */
+  header {
+    background: var(--blue-dark);
+    color: var(--white);
+    padding: 18px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .logo { font-size: 22px; font-weight: bold; }
+  .logo span { color: #ffd166; }
+  nav a {
+    color: var(--white);
+    text-decoration: none;
+    margin-left: 18px;
+    font-size: 16px;
+  }
+  nav a:hover { text-decoration: underline; }
 
-  <!-- Контент поверх фона -->
-  <div style="
-    position: relative;
-    z-index: 3;
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 40px;
+  /* ---------- Первый экран с фоном ---------- */
+  .hero {
+    /* запасной фон, если картинка не загрузится */
+    background-color: var(--blue);
+    background-image:
+      linear-gradient(rgba(6,47,86,.75), rgba(6,47,86,.85)),
+      url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=70");
+    background-size: cover;
+    background-position: center;
+    color: var(--white);
     text-align: center;
-  ">
-    <h1 style="font-size: 2.5rem; margin-bottom: 16px;">ОСАГО и КАСКО — подбор в разных компаниях</h1>
-    <p style="font-size: 1.2rem; opacity: 0.9; margin-bottom: 24px;">Сроки от недели до года. Без навязывания.</p>
-    <button style="
-      background: #0056b3;
-      color: #fff;
-      border: none;
-      padding: 14px 32px;
-      font-size: 1rem;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: background 0.3s;
-    " onmouseover="this.style.background='#004494'" onmouseout="this.style.background='#0056b3'">Рассчитать стоимость</button>
+    padding: 90px 20px;
+  }
+  .hero h1 {
+    font-size: 40px;
+    max-width: 800px;
+    margin: 0 auto 16px;
+  }
+  .hero p {
+    font-size: 20px;
+    max-width: 640px;
+    margin: 0 auto 30px;
+  }
+  .btn {
+    display: inline-block;
+    background: #ffd166;
+    color: var(--black);
+    font-weight: bold;
+    font-size: 18px;
+    padding: 16px 40px;
+    border-radius: 8px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+  }
+  .btn:hover { background: #ffca4b; }
+
+  /* ---------- Секции услуг ---------- */
+  section { padding: 60px 20px; }
+  section h2 {
+    text-align: center;
+    font-size: 30px;
+    color: var(--blue);
+    margin-bottom: 30px;
+  }
+  .cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .card {
+    background: #f4f7fb;
+    border-left: 5px solid var(--blue);
+    border-radius: 8px;
+    padding: 24px;
+    width: 300px;
+  }
+  .card h3 { color: var(--blue-dark); margin-bottom: 10px; }
+
+  /* ---------- Форма заявки ---------- */
+  #zayavka {
+    background: var(--blue-dark);
+    color: var(--white);
+  }
+  #zayavka h2 { color: var(--white); }
+  .form-box {
+    max-width: 480px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .form-box input, .form-box textarea {
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+  }
+  .form-box textarea { min-height: 90px; resize: vertical; }
+  .form-box .btn { align-self: center; }
+  .form-note {
+    text-align: center;
+    font-size: 13px;
+    color: #cdd8e4;
+  }
+
+  /* ---------- Подвал ---------- */
+  footer {
+    background: var(--black);
+    color: #cccccc;
+    text-align: center;
+    padding: 24px 20px;
+    font-size: 14px;
+  }
+  footer a { color: #ffd166; text-decoration: none; }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 28px; }
+    nav a { margin-left: 10px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Страх<span>Онлайн</span></div>
+  <nav>
+    <a href="#uslugi">Услуги</a>
+    <a href="#zayavka">Заявка</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>Оформите ОСАГО и другие полисы онлайн — быстро и без очередей</h1>
+  <p>Оставьте заявку, и я свяжусь с вами, помогу рассчитать стоимость и оформить полис удалённо.</p>
+  <a class="btn" href="#zayavka">Оставить заявку</a>
+</div>
+
+<section id="uslugi">
+  <h2>Наши услуги</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>ОСАГО</h3>
+      <p>Обязательный полис автогражданской ответственности. Расчёт и оформление онлайн, полис приходит на почту.</p>
+    </div>
+    <div class="card">
+      <h3>КАСКО</h3>
+      <p>Полная защита вашего автомобиля от ДТП, угона и стихийных бедствий. Индивидуальный расчёт.</p>
+    </div>
+    <div class="card">
+      <h3>Полис «В поездку»</h3>
+      <p>Страхование для выезда за рубеж (ВЗР). Медицинская помощь и поддержка в поездке 24/7.</p>
+    </div>
+    <div class="card">
+      <h3>От несчастного случая</h3>
+      <p>Финансовая защита вас и вашей семьи на случай травмы, инвалидности или госпитализации.</p>
+    </div>
   </div>
 </section>
+
+<section id="zayavka">
+  <h2>Оставьте заявку — перезвоню и всё оформлю</h2>
+  <form class="form-box" action="https://formspree.io/f/myejznrd" method="POST">
+    <input type="text" name="name" placeholder="Ваше имя" required>
+    <input type="tel" name="phone" placeholder="Телефон" required>
+    <textarea name="message" placeholder="Какой полис вас интересует? (ОСАГО, КАСКО, В поездку, от несчастного случая)"></textarea>
+    <button class="btn" type="submit">Отправить заявку</button>
+    <p class="form-note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+  </form>
+</section>
+
+<footer id="contacts">
+  <p>Телефон: <a href="tel:+7XXXXXXXXXX">+7 (XXX) XXX-XX-XX</a></p>
+  <p>Почта: <a href="mailto:ваша@почта.ru">ваша@почта.ru</a></p>
+  <p>© 2026 СтрахОнлайн. Работаем по всей России.</p>
+</footer>
+
+<script>
+  // Плавный скролл по кнопкам и меню
+  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      var target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
